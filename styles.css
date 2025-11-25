@@ -1,0 +1,270 @@
+:root {
+  --bg: #f6fbff;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent-1: #0052ff;
+  --accent-2: #00a3ff;
+  --glass: rgba(255, 255, 255, 0.7);
+  --shadow: 0 10px 30px rgba(3, 7, 18, 0.08);
+  --max-width: 1200px;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto,
+    "Helvetica Neue", Arial;
+  color: #0b1220;
+  background: linear-gradient(180deg, var(--bg), #eef6ff);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  backdrop-filter: saturate(140%) blur(6px);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.45)
+  );
+  border-bottom: 1px solid rgba(11, 18, 32, 0.04);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: white;
+  font-weight: 800;
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 18px;
+}
+.nav-links {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.nav-links a {
+  color: var(--muted);
+  font-weight: 600;
+}
+.cta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  color: white;
+  border: none;
+  box-shadow: 0 8px 24px rgba(0, 83, 255, 0.12);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(11, 18, 32, 0.06);
+  color: var(--muted);
+}
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 36px;
+  align-items: center;
+  padding: 64px 0;
+}
+.hero-left h1 {
+  font-size: 40px;
+  margin: 0 0 14px;
+  line-height: 1.03;
+}
+.hero-left p {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.hero-cta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.stats {
+  display: flex;
+  gap: 16px;
+  margin-top: 22px;
+}
+.stat {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 14px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-weight: 700;
+}
+/* HERO CARD */
+.hero-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), #ffffff);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.amount {
+  font-size: 20px;
+  font-weight: 800;
+}
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+/* FEATURES */
+.features {
+  padding: 56px 0;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.feature {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.feature h3 {
+  margin: 8px 0 6px;
+}
+.feature p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+/* PRODUCTS */
+.products {
+  padding: 56px 0;
+}
+.prod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.product {
+  background: linear-gradient(180deg, #ffffff, rgba(250, 250, 255, 0.9));
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(11, 18, 32, 0.03);
+  box-shadow: var(--shadow);
+}
+.product h4 {
+  margin: 8px 0;
+}
+.product p {
+  color: var(--muted);
+  font-size: 14px;
+}
+/* FOOTER */
+footer {
+  background: linear-gradient(180deg, transparent, rgba(0, 5, 20, 0.02));
+  padding: 36px 0;
+  color: var(--muted);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 18px;
+}
+.small {
+  font-size: 13px;
+}
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr 380px;
+  }
+  .prod-grid,
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 36px 0;
+  }
+  .hero-card {
+    order: 2;
+  }
+  .hero-left {
+    text-align: left;
+  }
+  .nav-links {
+    display: none;
+  }
+  .cta .btn {
+    padding: 8px 12px;
+  }
+  .prod-grid,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .brand-name {
+    display: none;
+  }
+}
+/* Animations */
+.fade-up {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: fadeUp 0.6s ease forwards;
+}
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
